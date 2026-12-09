@@ -2,14 +2,22 @@
 
 [Open the website](https://aasritha-musunuri.github.io/aasrithasworld-devops-lab/)
 
-A visual reader for the [DevOps Learning Journey](https://github.com/Aasritha-Musunuri/Devops/tree/main/DevOps-Learning-Journey). Lesson Markdown stays in that repository; this repository contains the website code and illustrations.
+I’m learning DevOps and using this website to organise and read my notes.
 
-Run `start.cmd`, then open http://127.0.0.1:4173 for local preview. Local lessons are read from the adjacent `DevOps-Learning-Journey` folder, grouped under `Foundations/` and `Linux/`. New day folders belong inside their module folder.
+My lessons are stored in [DevOps Learning Journey](https://github.com/Aasritha-Musunuri/Devops/tree/main/DevOps-Learning-Journey). This repository contains the website that displays them.
 
-The reader includes light and dark themes, supplied topic diagrams, search, saved lessons, reading progress, and named previous/next lesson links. It does not require readers to upload images. Progress and bookmarks stay in the current browser.
+Through this project, I’m practising Git, GitHub Actions, and publishing a website with GitHub Pages.
 
-Each deployment generates `lessons.json` from the original public Markdown and serves it alongside the website. Readers can open all lessons even if their network cannot reach GitHub’s API or raw-file servers. No second set of Markdown files is maintained here.
+The site includes topic diagrams, search, light and dark themes, bookmarks, and reading progress. Bookmarks and progress are saved in the browser you use.
 
-When GitHub is reachable, the browser checks for newer notes in the background. Added and removed lesson files then update the learning path. Scheduled deployments also refresh the generated lesson data twice an hour; actual run times depend on GitHub’s scheduler. The existing GitHub Pages endpoint is retained so current website routes continue working.
+## Run locally
 
-Only the retired Asymytric integration is being removed. Preserve all `aasrithasworld.in` connections. See [DISCONNECT.md](DISCONNECT.md) and [HOSTING.md](HOSTING.md).
+Install Node.js and place the `DevOps-Learning-Journey` folder next to this repository’s folder. Keep day folders inside their modules, such as `Foundations/` and `Linux/`.
+
+Run `start.cmd` on Windows, or `node server.mjs`, then open http://127.0.0.1:4173.
+
+## How publishing works
+
+GitHub Actions fetches the learning notes, generates `dist/lessons.json`, and publishes the `dist/` folder to GitHub Pages. The workflow runs when changes are pushed to `main`, when started manually, and on a twice-hourly schedule. Scheduled runs may be delayed.
+
+The original Markdown lessons stay in the notes repository. For hosting and domain details, see [HOSTING.md](HOSTING.md).
